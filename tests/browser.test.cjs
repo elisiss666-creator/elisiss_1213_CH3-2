@@ -4,7 +4,7 @@ const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/elisi/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const root=path.resolve(__dirname,'..'),shots=path.join(root,'驗證截圖');
 fs.mkdirSync(shots,{recursive:true});fs.mkdirSync(path.join(root,'tmp','downloads'),{recursive:true});
-const url=pathToFileURL(path.join(root,process.env.GAME_FILE||'index.html')).href;
+const url=process.env.GAME_URL||pathToFileURL(path.join(root,process.env.GAME_FILE||'index.html')).href;
 const errors=[];
 (async()=>{
  const browser=await chromium.launch({headless:true,downloadsPath:path.join(root,'tmp','downloads'),executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
@@ -70,6 +70,7 @@ const errors=[];
   await page.locator('[data-bind="reflection.text"]').fill('光'.repeat(29)+' ！');await act('modal-button',0);assert.equal(await page.locator('#wordCount').textContent(),'29');await page.locator('[data-bind="reflection.text"]').fill('我發現先存電很有用，白天把太陽能多發的電留下來，就能讓診所在夜晚繼續照顧病人。<script>不能執行</script>');
   const downloadPromise=page.waitForEvent('download');await act('modal-button',0);const download=await downloadPromise;const downloadPath=await download.path();
   const report=fs.readFileSync(downloadPath,'utf8');assert.ok(report.includes('&lt;script&gt;'));assert.ok(!report.includes('<script>不能執行'));
+  fs.writeFileSync(path.join(root,'tmp','full-test-fixture.json'),JSON.stringify(await state()));
   await next();await next();
   const quizPlan=[
     ['multi',[1,2]],['match',[2,0,1]],['order',[1,2,0]],

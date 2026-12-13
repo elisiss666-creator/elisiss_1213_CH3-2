@@ -517,7 +517,7 @@
     if(q.type==='multi')controls=shuffledOptions('quiz:'+index,q.items).map(({label,id})=>'<label class="quiz-row"><input type="checkbox" name="energyChoice" value="'+id+'"> '+esc(label)+'</label>').join('');
     if(q.type==='match')controls='<p>點左邊一張卡，再點右邊一張卡就能連線。重新配對會取代原來的線。</p><div class="match-board"><svg class="match-lines" aria-hidden="true"></svg><div class="match-column">'+shuffledOptions('quiz:'+index+':left',q.items).map(({label:x,id:i})=>button(esc(x),'quiz-link','secondary match-card','left:'+i,'aria-pressed="false"')).join('')+'</div><div class="match-column">'+shuffledOptions('quiz:'+index+':right',q.options).map(({label:x,id:i})=>button(esc(x),'quiz-link','secondary match-card','right:'+i,'aria-pressed="false"')).join('')+'</div></div><p id="matchStatus" aria-live="polite">已連線 0 / 3 組</p>';
     if(q.type==='order')controls='<p>拖曳卡片排出順序，最先做的放最上面。也可使用 ↑ ↓ 按鈕。</p><div id="quizOrder">'+shuffledOptions('quiz:'+index+':order',q.items).map(({label:x,id:i},position)=>'<div class="quiz-row drag-card" data-item="'+i+'" tabindex="0" aria-label="可拖曳排序：'+esc(x)+'"><span><b class="order-rank">'+(position+1)+'</b> ⠿ '+esc(x)+'</span>'+button('↑','quiz-move','secondary',i+':-1','aria-label="向上移動"')+button('↓','quiz-move','secondary',i+':1','aria-label="向下移動"')+'</div>').join('')+'</div><p id="orderStatus" aria-live="polite">拖曳卡片，排好後按確認作答。</p>';
-    openModal({title:'能源挑戰 '+(index+1)+' / 10｜'+kind,closable:false,body:'<p class="lead">'+esc(q.text)+'</p><p>每題 1 分，送出後會說明原因。</p>'+controls,buttons:[{label:'確認作答 →',gate:true,validate:()=>{
+    openModal({title:'能源挑戰 '+(index+1)+' / 10｜'+kind,closable:false,body:'<p class="lead">'+esc(q.text)+'</p><p>每題 1 分，完成十題後公布總分。</p>'+controls,buttons:[{label:'確認作答 →',gate:true,validate:()=>{
       const values=q.type==='multi'?[...document.querySelectorAll('[name="energyChoice"]:checked')].map(e=>+e.value).sort((a,b)=>a-b):q.type==='match'?quizLinks.slice():[...document.querySelectorAll('#quizOrder [data-item]')].map(e=>+e.dataset.item);
       if(!values.length||values.includes(null)){toast('請先完成這一題的選擇');return false;}
       if(q.type==='match'&&new Set(values).size!==values.length){toast('每個作用只能配對一次');return false;}
@@ -525,8 +525,8 @@
     },fn:()=>{
       const values=quizSubmitted;
       const correct=JSON.stringify(values)===JSON.stringify(q.answer);
-      state.reflection.quizAnswers.push({index,values,correct});save();beep(correct?'success':'retry');
-      openModal({title:correct?'判斷成功！':'一起看看線索',closable:false,body:'<p class="lead">'+esc(q.why)+'</p><p>本題 '+(correct?'1':'0')+' 分。</p>',buttons:[{label:index===9?'查看總分 →':'下一題 →',gate:true,fn:()=>energyQuiz(index+1,score+(correct?1:0))}]});
+      state.reflection.quizAnswers.push({index,values,correct});save();beep('select');
+      openModal({title:'第 '+(index+1)+' 題已送出',closable:false,body:'<p class="lead">答案已記錄，繼續完成能源挑戰。</p>',buttons:[{label:index===9?'查看總分 →':'下一題 →',gate:true,fn:()=>energyQuiz(index+1,score+(correct?1:0))}]});
     }}]});
     quizLinks=[null,null,null];quizLinkSelected=null;
     if(q.type==='match')requestAnimationFrame(drawQuizLines);
