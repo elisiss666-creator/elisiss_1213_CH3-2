@@ -1,0 +1,82 @@
+[
+  {
+    "id": "select",
+    "title": "決定ボタンを押す3",
+    "use": "一般選擇",
+    "page": "https://soundeffect-lab.info/sound/button/",
+    "source": "https://soundeffect-lab.info/sound/button/mp3/decision3.mp3",
+    "file": "select.mp3",
+    "bytes": 36988,
+    "sha256": "9f01ead7fddc02c7fbe70024260f07a1718157f70385d3162b9e662ba89db8f8"
+  },
+  {
+    "id": "place",
+    "title": "決定ボタンを押す12",
+    "use": "放置設施與試驗",
+    "page": "https://soundeffect-lab.info/sound/button/",
+    "source": "https://soundeffect-lab.info/sound/button/mp3/decision12.mp3",
+    "file": "place.mp3",
+    "bytes": 25703,
+    "sha256": "9ef96220f24c1a7cb138dc73e9fea0da385bc5d1e4c616748f90c343ff12e974"
+  },
+  {
+    "id": "page",
+    "title": "カーソル移動7",
+    "use": "翻頁與查看線索",
+    "page": "https://soundeffect-lab.info/sound/button/",
+    "source": "https://soundeffect-lab.info/sound/button/mp3/cursor7.mp3",
+    "file": "page.mp3",
+    "bytes": 25703,
+    "sha256": "e162eb70faafa4de258213a091c271871aae309eb7a6171cdf240ea0cae55490"
+  },
+  {
+    "id": "success",
+    "title": "クイズ正解3",
+    "use": "回答完成",
+    "page": "https://soundeffect-lab.info/sound/anime/",
+    "source": "https://soundeffect-lab.info/sound/anime/mp3/correct3.mp3",
+    "file": "success.mp3",
+    "bytes": 36988,
+    "sha256": "f279cf05d5acbd83199bc21c4b23f1c54fd0624106f02dfd1d56b3a13aabad46"
+  },
+  {
+    "id": "retry",
+    "title": "キャンセル1",
+    "use": "修正與閱讀提醒",
+    "page": "https://soundeffect-lab.info/sound/button/",
+    "source": "https://soundeffect-lab.info/sound/button/mp3/cancel1.mp3",
+    "file": "retry.mp3",
+    "bytes": 25703,
+    "sha256": "931b1b3805499ff4f17def42d9fcf41deddc143b09fdc65e45e53f248e075b65"
+  },
+  {
+    "id": "finish",
+    "title": "決定ボタンを押す21",
+    "use": "徽章與護照",
+    "page": "https://soundeffect-lab.info/sound/button/",
+    "source": "https://soundeffect-lab.info/sound/button/mp3/decision21.mp3",
+    "file": "finish.mp3",
+    "bytes": 94666,
+    "sha256": "625c9dcb01304371b4cfffe6812a2c0df82ce242da7ad3b32f230fd1834ff224"
+  },
+  {
+    "id": "travel",
+    "title": "芝生の上を歩く",
+    "use": "前往島嶼地點",
+    "page": "https://soundeffect-lab.info/sound/various/",
+    "source": "https://soundeffect-lab.info/sound/various/mp3/walk-lawn1.mp3",
+    "file": "travel.mp3",
+    "bytes": 419712,
+    "sha256": "f7bd3ea6b9f26dbc86be02a199d53e2d97d9ae6fc0aea6ff28520cacdb43c399"
+  },
+  {
+    "id": "hello",
+    "title": "ジャンプ",
+    "use": "角色登場",
+    "page": "https://soundeffect-lab.info/sound/anime/",
+    "source": "https://soundeffect-lab.info/sound/anime/mp3/jump-anime1.mp3",
+    "file": "hello.mp3",
+    "bytes": 18304,
+    "sha256": "1737f75094738e4226d727bc83bc294ca3698a14b9d5626aca9412f744514e79"
+  }
+]

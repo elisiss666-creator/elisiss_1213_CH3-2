@@ -1,0 +1,269 @@
+{
+  "schema": "generate2dsprite.pipeline_meta.v2",
+  "target": "asset",
+  "mode": "single",
+  "prompt": "",
+  "role": "",
+  "input": "mascot.png",
+  "threshold": 100,
+  "edge_threshold": 150,
+  "duration": 200,
+  "background_mode": "native_alpha",
+  "resampler": "lanczos",
+  "key_quality": "auto",
+  "key": "magenta",
+  "despill_radius": 0,
+  "alpha_geometry_threshold": 16,
+  "connectivity": 8,
+  "anchor_mode": "center",
+  "alpha_hygiene": "both",
+  "alpha_floor": 4,
+  "pixel_scale": null,
+  "logical_pixel": 1,
+  "rows": 1,
+  "cols": 1,
+  "cell_size": 512,
+  "fit_scale": 0.9,
+  "trim_border": 0,
+  "edge_clean_depth": 0,
+  "align": "center",
+  "shared_scale": false,
+  "scale_strategy": "fit",
+  "component_mode": "all",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "provenance": {
+    "input_sha256": "ec3e098610e39f4bbc5c99d1bb53aea60698c8e8417525c9f1fbe50569858bf1",
+    "source_mode": "RGBA",
+    "bit_depth": 8,
+    "conversion": "none",
+    "raw_copy": "raw.png",
+    "bytes": 1205968,
+    "format": "PNG",
+    "size": [
+      1216,
+      1293
+    ]
+  },
+  "single_size": 512,
+  "geometry": {
+    "alpha_geometry_threshold": 16,
+    "connectivity": 8,
+    "anchor_mode": "center",
+    "scale_strategy": "fit",
+    "pixel_scale": null,
+    "logical_pixel": 1,
+    "grid_rounding": "exact",
+    "pad_offset": [
+      0,
+      0
+    ],
+    "anchor_px": null,
+    "anchor_band_fraction": 0.12,
+    "scale": null,
+    "scale_ratio": null,
+    "registration_anchor": null,
+    "injected_shift_px": null,
+    "legacy_fractional_nearest": false
+  },
+  "hygiene": {
+    "mode": "both",
+    "floor": 4,
+    "solid_min": 32,
+    "attach_radius": 2,
+    "connectivity": 8,
+    "floor_px": 20405,
+    "detached_px": 1,
+    "detached_components": 1,
+    "max_removed_alpha": 6
+  },
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        1216,
+        1293
+      ],
+      "trim_offset": [
+        0,
+        0
+      ],
+      "source_rect": [
+        147,
+        35,
+        1073,
+        1258
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        147,
+        35,
+        1073,
+        1258
+      ],
+      "subject_bbox": [
+        147,
+        35,
+        1073,
+        1258
+      ],
+      "source_frame_size": [
+        1216,
+        1293
+      ],
+      "is_empty": false,
+      "subject_area": 545153,
+      "body_core_area": 501397,
+      "body_area_fraction": 0.3188964108356739,
+      "anchor_source": [
+        610.0,
+        646.5
+      ],
+      "anchor_cell": [
+        610.0,
+        646.5
+      ],
+      "source_edge_touch": false,
+      "output_edge_touch": false,
+      "edge_touch": false,
+      "paste_clamped": false,
+      "scale_strategy": "fit",
+      "output_size": [
+        348,
+        460
+      ],
+      "paste_position": [
+        82,
+        26
+      ],
+      "source_to_output_scale": 0.376778413736713,
+      "output_anchor": [
+        256.0,
+        256.0
+      ],
+      "aligned_bbox": [
+        82,
+        26,
+        430,
+        487
+      ],
+      "output_subject_height_px": 461.0,
+      "body_scale": 0.900390625
+    }
+  ],
+  "edge_touch_frames": [],
+  "source_edge_touch_frames": [],
+  "output_edge_touch_frames": [],
+  "empty_frames": [],
+  "paste_clamped_frames": [],
+  "qc_summary": {
+    "frame_count": 1,
+    "valid_frame_count": 1,
+    "empty_count": 0,
+    "edge_touch_count": 0,
+    "paste_clamped_count": 0,
+    "body_scale_mean": 0.900390625,
+    "body_scale_cv": 0.0,
+    "legacy_body_scale_mean": 0.5647091382611706,
+    "legacy_body_scale_cv": 0.0,
+    "output_subject_height_mean": 461.0,
+    "output_subject_height_median": 461.0,
+    "scale_reference_height_px": 461.0,
+    "scale_reference_frames": [
+      [
+        0,
+        0
+      ]
+    ],
+    "anchor_x_std": 0.0,
+    "anchor_y_std": 0.0,
+    "anchor_y_mean": 0.5,
+    "pixel_grid_off_edges": null
+  },
+  "qc_config": {
+    "strict_qc": true,
+    "reject_edge_touch": false,
+    "allow_source_edge_touch": false,
+    "max_body_scale_cv": null,
+    "max_anchor_y_std": null,
+    "max_profile_scale_drift": null
+  },
+  "prompt_source": "file",
+  "prompt_sha256": "8e73770a54895b3fff3ea3543b63130ccb1acc2bf5fc673f87f9f194ea4fe8fe",
+  "prompt_file": "mascot-prompt.txt",
+  "qa": {
+    "status": "pass",
+    "method": "generate2dsprite process geometry v2: alpha above the geometry threshold, 8- or 4-connected components, ground-line anchors, one shared sampling grid with whole-pixel offsets, output-space scale metrics, forge_matte.matte_qa key residue",
+    "notProven": [
+      "pose quality, anatomy, identity and facing",
+      "loop seam, phase order and timing at game size",
+      "colour fidelity of keyed edges beyond the matte_qa residue counts",
+      "that the subject is complete where it does not touch a cell edge"
+    ],
+    "checks": [
+      {
+        "id": "empty_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "paste_clamped_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "output_edge_touch_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "source_edge_touch_frames",
+        "status": "pass",
+        "value": [],
+        "threshold": []
+      },
+      {
+        "id": "body_scale_cv",
+        "status": "skipped",
+        "value": 0.0,
+        "threshold": null
+      },
+      {
+        "id": "anchor_y_std",
+        "status": "skipped",
+        "value": 0.0,
+        "threshold": null
+      }
+    ],
+    "inputs": [
+      {
+        "path": "raw.png",
+        "sha256": "ec3e098610e39f4bbc5c99d1bb53aea60698c8e8417525c9f1fbe50569858bf1",
+        "bytes": 1205968
+      }
+    ],
+    "outputs": [
+      {
+        "path": "clean.png",
+        "sha256": "92ad3a3ab01b07f603a50b9f5eec6e87517a47a8f35945e23aa4db65453454e1",
+        "bytes": 188052
+      }
+    ],
+    "tool": {
+      "name": "generate2dsprite.py process",
+      "version": "0.7.0"
+    }
+  }
+}

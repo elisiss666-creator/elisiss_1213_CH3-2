@@ -1,0 +1,8 @@
+Use case: stylized-concept. Asset type: six separate game props in an evenly spaced 2 ROW by 3 COLUMN sprite sheet, transparent PNG. Each cell exactly the same size, invisible grid, no grid lines. Single object per cell, object comfortably within its own cell with generous transparent margin. Consistent orthographic isometric elevated view matching a miniature seaside town. Premium 3D children's storybook rendering, soft rounded clay and painted wood, tactile matte materials, buttery ivory, deep teal, sage green and warm amber accents. Consistent lighting from upper left, clear silhouettes.
+TOP LEFT: one miniature solar-panel rack, two deep blue panels on a low cream frame, no ground.
+TOP MIDDLE: one miniature white wind turbine, teal base, three blades clearly readable, no ground.
+TOP RIGHT: one sage-and-cream battery storage cabinet, tiny amber status lights, NO text or numbers, no ground.
+BOTTOM LEFT: one small compact cream-and-teal natural gas backup generator, short exhaust vent with NO smoke, no text, no ground.
+BOTTOM MIDDLE: one friendly warm-glowing LED light bulb with sage base, no text.
+BOTTOM RIGHT: one shiny golden four-point star reward token, rounded toy material, no text.
+All six are isolated on TRUE TRANSPARENT BACKGROUND, not a checkerboard image. Keep every prop separated and no overlaps between cells. No people, no letters, no watermark, no labels, no cell numbers.

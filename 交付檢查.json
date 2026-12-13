@@ -1,0 +1,18 @@
+{
+  "game": "今晚別停電_能源小鎮救援_離線版.html",
+  "bytes": 2036769,
+  "sha256": "146646a4d1cea7bd5e815820202cfeab7303d25e3c0f3aedc6f2e0c40d53e787",
+  "archive": "能源小鎮救援_遊戲可攜版.zip",
+  "archiveBytes": 1379315,
+  "engineTests": 11,
+  "browserFlow": "passed",
+  "readingGuardMs": 3000,
+  "viewports": [
+    "1440x1000",
+    "1024x768",
+    "768x1024",
+    "390x844"
+  ],
+  "physicalIPadTested": false,
+  "runtimeNetworkDependencies": 0
+}

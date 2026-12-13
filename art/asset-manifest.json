@@ -1,0 +1,126 @@
+{
+  "schema": "energy-rescue.assets.v1",
+  "assets": [
+    {
+      "asset": "town",
+      "path": "assets\\town.webp",
+      "source": "art\\town\\background.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "1e0642e2fe08f5765e2e3c508b05a51da830cfddede4adc0553438af1cd56184",
+      "bytes": 639560,
+      "art_source": "host_image",
+      "route": "Codex image_gen",
+      "model": null,
+      "estimateUsd": null
+    },
+    {
+      "asset": "mascot",
+      "path": "assets\\mascot.webp",
+      "source": "art\\mascot\\clean.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "9381570460a5d4e768dfbe86bcda3cac58c3680ed57c396954f9b822132a9bd3",
+      "bytes": 40046,
+      "art_source": "host_image",
+      "route": "Codex image_gen",
+      "model": null,
+      "estimateUsd": null
+    },
+    {
+      "asset": "solar",
+      "path": "assets\\solar.webp",
+      "source": "art\\props\\sheet-1.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "2187a57394f10eb0e0af91832172b573e06c2fb219a39e62463531a4cc413f0a",
+      "bytes": 15300,
+      "art_source": "host_image",
+      "route": "Codex image_gen",
+      "model": null,
+      "estimateUsd": null
+    },
+    {
+      "asset": "wind",
+      "path": "assets\\wind.webp",
+      "source": "art\\props\\sheet-2.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "61e15af17cd9534c2d9ff46db5f5d22f7e9c4d61b5d1458cf474004837d33d6d",
+      "bytes": 8932,
+      "art_source": "host_image",
+      "route": "Codex image_gen",
+      "model": null,
+      "estimateUsd": null
+    },
+    {
+      "asset": "battery",
+      "path": "assets\\battery.webp",
+      "source": "art\\props\\sheet-3.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "92c1009ab0c295b9b0775fb92ab0a1f859343c953e61ac4a5cde082fa9cad198",
+      "bytes": 13096,
+      "art_source": "host_image",
+      "route": "Codex image_gen",
+      "model": null,
+      "estimateUsd": null
+    },
+    {
+      "asset": "gas",
+      "path": "assets\\gas.webp",
+      "source": "art\\props\\sheet-4.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "de08195b34b3d6588f13f0278b8d5d8e06c3ff9d1cbe0a614cb3ade1c30dfcf0",
+      "bytes": 14376,
+      "art_source": "host_image",
+      "route": "Codex image_gen",
+      "model": null,
+      "estimateUsd": null
+    },
+    {
+      "asset": "led",
+      "path": "assets\\led.webp",
+      "source": "art\\props\\sheet-5.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "447c6bcc8c24c9cedba64fd3e2202a0d57a2919783a32d6bd8d3e2e9560dc4d8",
+      "bytes": 7984,
+      "art_source": "host_image",
+      "route": "Codex image_gen",
+      "model": null,
+      "estimateUsd": null
+    },
+    {
+      "asset": "star",
+      "path": "assets\\star.webp",
+      "source": "art\\props\\sheet-6.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "85578945d2b0a78752e2af8926dfd68d7168f569f3334ac76d07b4471f7f8fb6",
+      "bytes": 10798,
+      "art_source": "host_image",
+      "route": "Codex image_gen",
+      "model": null,
+      "estimateUsd": null
+    }
+  ],
+  "note": "Original bitmap art generated with the host image_gen tool; exact model and cost are not returned. Derived assets conformed/sliced with generate2dmap and generate2dsprite."
+}

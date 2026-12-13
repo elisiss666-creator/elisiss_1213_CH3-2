@@ -1,0 +1,246 @@
+{
+  "schema": "generate2dmap.conform.v1",
+  "tool": {
+    "name": "conform_background",
+    "version": "0.7.0"
+  },
+  "mode": "cover",
+  "source": {
+    "path": "../source/town.png",
+    "sha256": "417a94573e2b2882b0b19076f12f63b6b1cd867ec61a104ea42765685b2d2f19",
+    "bytes": 3351530,
+    "size": [
+      1536,
+      1024
+    ],
+    "source_mode": "RGB"
+  },
+  "output": {
+    "path": "background.png",
+    "sha256": "85645c94131cafc33709331ecde9e8e9ac78d5f0ac0215544c9ec4dc34fea095",
+    "bytes": 3600135,
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "transform": {
+    "scale": 1.0,
+    "src_rect": [
+      0.0,
+      0.0,
+      1536.0,
+      1024.0
+    ],
+    "out_size": [
+      1536,
+      1024
+    ],
+    "resampler": "lanczos",
+    "focus": [
+      0.5,
+      0.5
+    ],
+    "map": "out = (src - src_rect[0:2]) * scale",
+    "inverse": "src = out / scale + src_rect[0:2]",
+    "zoom_vs_cover": 1.0,
+    "dropped_source_px": {
+      "left": 0.0,
+      "top": 0.0,
+      "right": 0.0,
+      "bottom": 0.0
+    }
+  },
+  "subjects": [
+    {
+      "id": "school",
+      "source_box": [
+        480.0,
+        190.0,
+        930.0,
+        475.0
+      ],
+      "output_box": [
+        480.0,
+        190.0,
+        930.0,
+        475.0
+      ]
+    },
+    {
+      "id": "clinic",
+      "source_box": [
+        975.0,
+        435.0,
+        1170.0,
+        610.0
+      ],
+      "output_box": [
+        975.0,
+        435.0,
+        1170.0,
+        610.0
+      ]
+    },
+    {
+      "id": "market",
+      "source_box": [
+        890.0,
+        660.0,
+        1230.0,
+        870.0
+      ],
+      "output_box": [
+        890.0,
+        660.0,
+        1230.0,
+        870.0
+      ]
+    },
+    {
+      "id": "homes",
+      "source_box": [
+        435.0,
+        540.0,
+        780.0,
+        765.0
+      ],
+      "output_box": [
+        435.0,
+        540.0,
+        780.0,
+        765.0
+      ]
+    }
+  ],
+  "warnings": [],
+  "qa": {
+    "status": "pass",
+    "method": "conform_background: transform arithmetic (ImageOps.fit crop for cover), subject boxes mapped through it and measured against the output and its cover crops.",
+    "notProven": [
+      "The ground row is the one given; the tool does not find the painted ground in the art.",
+      "Cropping keeps the art's own perspective; a zoomed ground-fit can lose content at the edges (see dropped_source_px).",
+      "Subject and crop checks measure boxes only; look at the output at gameplay scale."
+    ],
+    "checks": [
+      {
+        "id": "subjects in output",
+        "status": "pass",
+        "value": {
+          "subjects": {
+            "school": {
+              "left": 480.0,
+              "top": 190.0,
+              "right": 606.0,
+              "bottom": 549.0,
+              "min": 190.0,
+              "visible_fraction": 1.0
+            },
+            "clinic": {
+              "left": 975.0,
+              "top": 435.0,
+              "right": 366.0,
+              "bottom": 414.0,
+              "min": 366.0,
+              "visible_fraction": 1.0
+            },
+            "market": {
+              "left": 890.0,
+              "top": 660.0,
+              "right": 306.0,
+              "bottom": 154.0,
+              "min": 154.0,
+              "visible_fraction": 1.0
+            },
+            "homes": {
+              "left": 435.0,
+              "top": 540.0,
+              "right": 756.0,
+              "bottom": 259.0,
+              "min": 259.0,
+              "visible_fraction": 1.0
+            }
+          },
+          "cut": []
+        },
+        "threshold": {
+          "min_margin_px": 12.0
+        }
+      },
+      {
+        "id": "crop 3:2 focus 0.5,0.5",
+        "status": "pass",
+        "value": {
+          "aspect": "3:2",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1.0,
+          "window": [
+            0.0,
+            0.0,
+            1536.0,
+            1024.0
+          ],
+          "subjects": {
+            "school": {
+              "left": 480.0,
+              "top": 190.0,
+              "right": 606.0,
+              "bottom": 549.0,
+              "min": 190.0,
+              "visible_fraction": 1.0
+            },
+            "clinic": {
+              "left": 975.0,
+              "top": 435.0,
+              "right": 366.0,
+              "bottom": 414.0,
+              "min": 366.0,
+              "visible_fraction": 1.0
+            },
+            "market": {
+              "left": 890.0,
+              "top": 660.0,
+              "right": 306.0,
+              "bottom": 154.0,
+              "min": 154.0,
+              "visible_fraction": 1.0
+            },
+            "homes": {
+              "left": 435.0,
+              "top": 540.0,
+              "right": 756.0,
+              "bottom": 259.0,
+              "min": 259.0,
+              "visible_fraction": 1.0
+            }
+          },
+          "cut": []
+        },
+        "threshold": {
+          "min_margin_px": 12.0
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../source/town.png",
+        "sha256": "417a94573e2b2882b0b19076f12f63b6b1cd867ec61a104ea42765685b2d2f19",
+        "bytes": 3351530
+      }
+    ],
+    "outputs": [
+      {
+        "path": "background.png",
+        "sha256": "85645c94131cafc33709331ecde9e8e9ac78d5f0ac0215544c9ec4dc34fea095",
+        "bytes": 3600135
+      }
+    ],
+    "tool": {
+      "name": "conform_background",
+      "version": "0.7.0"
+    }
+  }
+}
