@@ -470,20 +470,33 @@
     const stage='第六關｜守住今晚';
     const paper='<article class="award"><div class="award-ribbon">能源小鎮救援 · 完成認證</div><header>✦　海 光 小 鎮　✦</header>'+image('mascot','','小瓦')+'<div class="award-stage">'+stage+'</div><h1>能源救援過關證書</h1><h2>'+esc(name)+' 同學</h2><p class="award-lead">你完成了「'+esc(E.SCENARIOS[state.board.mode].name)+'」六回合供電任務，守護了小鎮的夜晚。</p><section><b>我的能源救援心得</b><p class="strategy">'+esc(state.reflection.strategy)+'</p><p class="words">'+esc(state.reflection.text)+'</p></section><div class="award-honor"><span>能源榮譽分數</span><strong>'+(quizScore===null?'—':quizScore+' / 10')+'</strong><b>'+quizHonor+'</b></div><div class="award-seal">✦<span>守住<br>今晚</span></div><footer>供電達成 <strong>'+summary.service+'%</strong>　✦　小瓦與海光小鎮工務所<br>'+new Date().toLocaleDateString('zh-TW')+'</footer></article>';
     const css='.award{box-sizing:border-box;max-width:900px;margin:auto;padding:22px clamp(16px,4vw,58px);border:10px double #b28a3c;background:radial-gradient(circle at 50% 0,#fff0be,#fffdf5 58%,#f8edcf);color:#234d43;text-align:center;font:19px/1.5 "Microsoft JhengHei",sans-serif;position:relative;overflow:hidden}.award:before{content:"✦  ✦  ✦";display:block;color:#c5963e;letter-spacing:18px;font-size:22px}.award-ribbon{display:inline-block;background:#246455;color:#fff;padding:6px 22px;border-radius:30px;font-weight:800;letter-spacing:2px;box-shadow:0 3px 0 #173f35}.award header,.award footer{color:#78572a;letter-spacing:3px}.award img{width:68px;height:68px;object-fit:contain;display:block;margin:7px auto 2px}.award-stage{display:inline-block;background:#c5963e;color:#fff;padding:7px 22px;border-radius:8px;font-weight:900;font-size:clamp(21px,3vw,30px);letter-spacing:2px;box-shadow:0 4px 0 #8f6728;margin:5px}.award h1{font-family:serif;font-size:clamp(29px,5vw,48px);margin:8px 0 3px;color:#155b51;letter-spacing:4px}.award h2{margin:5px;font-size:clamp(24px,4vw,34px);overflow-wrap:anywhere}.award-lead{font-size:20px;margin:6px auto 12px}.award section{text-align:left;background:#fffaf0cc;border:1px solid #d6b36a;border-radius:14px;padding:12px 16px;box-shadow:inset 0 0 0 3px #fffdf6}.award section p{margin:5px 0}.award .strategy{color:#6d582f;font-weight:800}.award .words{white-space:pre-wrap;overflow-wrap:anywhere}.award-honor{display:inline-flex;align-items:center;gap:10px;margin:14px auto 4px;padding:9px 16px;border:2px solid #c5963e;border-radius:13px;background:#fff7dd}.award-honor span{font-size:16px;color:#78572a}.award-honor strong{font-size:28px;color:#155b51}.award-honor b{font-size:16px;color:#8b5b2e}.award-seal{float:right;width:74px;height:74px;border-radius:50%;background:#c5963e;color:#fff;display:grid;place-items:center;font-size:25px;font-weight:900;line-height:1}.award-seal span{font-size:12px;letter-spacing:1px}.award footer{clear:both;margin-top:12px;font-size:17px}.award footer strong{font-size:24px;color:#155b51}.certificate-tip{text-align:center;color:#8b5b2e;font-weight:900;margin:10px 0 0;font-size:20px}@media print{@page{margin:10mm}.award{font-size:16px;break-inside:avoid}button{display:none}}';
-    const body='<style>'+css+'</style>'+paper+'<p class="certificate-tip">請截圖繳交</p>';
+    const body='<style>'+css+'</style><div class="certificate-frame">'+paper+'</div><p class="certificate-tip">請截圖繳交</p>';
     openModal({title:'你的過關證書',wide:true,closable:false,body,buttons:[{label:'小瓦能源快問快答',gate:true,fn:()=>energyQuiz(0,0)},{label:'挑戰另一種夜晚 →',gate:true,fn:showChallenges}]});
+    document.querySelector('#modalHost .modal').classList.add('certificate-modal');
+    document.querySelector('#modalHost .overlay').style.padding='8px';
+    requestAnimationFrame(fitCertificate);
   }
+  function fitCertificate(){
+    const paper=document.querySelector('.certificate-modal .award'),frame=document.querySelector('.certificate-frame');
+    if(!paper||!frame)return;
+    paper.style.width='900px';paper.style.maxWidth='none';paper.style.transform='none';
+    const footer=document.querySelector('.certificate-modal .modal-footer'),tip=document.querySelector('.certificate-tip');
+    const scale=Math.min(1,(window.innerWidth-36)/900,(window.innerHeight-40-footer.offsetHeight-tip.offsetHeight)/paper.offsetHeight);
+    frame.style.width=(900*scale)+'px';frame.style.height=(paper.offsetHeight*scale)+'px';
+    paper.style.transform='scale('+scale+')';paper.style.transformOrigin='top left';
+  }
+  window.addEventListener('resize',()=>{fitCertificate();drawQuizLines();});
   function energyQuiz(index,score){
     const qs=[
-      {type:'multi',text:'預報今晚無風、沒有陽光。哪些準備能幫助晚上供電？',items:['晚上再增加太陽能板就有電','白天先把剩餘電存進電池','保留預算供天然氣備援使用','認定風機晚上一定滿載'],answer:[1,2],why:'沒有日照、風況弱時，要靠事先儲能與適量備援。'},
+      {type:'multi',text:'預報今晚無風、沒有陽光。哪些準備能幫助晚上供電？',items:['等到晚上增加太陽能板','白天先把剩餘電量存好','保留預算使用天然氣電','認定風機夜裡照常滿載'],answer:[1,2],why:'沒有日照、風況弱時，要靠事先儲能與適量備援。'},
       {type:'match',text:'把設備和主要作用配對，每個作用只能用一次。',items:['太陽能板','儲能電池','節能燈具'],options:['把電留到之後使用','減少照明用電','將日照轉成電'],answer:[2,0,1],why:'太陽能發電、電池儲電、節能燈減少需求，三者作用不同。'},
       {type:'order',text:'明天傍晚有節慶。請依規劃先後排好步驟。',items:['依計畫送電並觀察結果','比較各時段預報與需求','安排白天充電及晚間備援'],answer:[1,2,0],why:'先看預報，再安排能源，最後送電並檢查結果。'},
-      {type:'multi',text:'這回合發電 17 格、需求 12 格，電池有空間且充電上限為 6 格。哪些說法正確？',items:['可將多出的 5 格送去充電','電池一定增加 5 格','依遊戲轉換損失，電池可增加 4 格','電池可以把用掉的 12 格收回'],answer:[0,2],why:'剩餘 5 格可充電，依本遊戲的損失模型實際存進 4 格。'},
+      {type:'multi',text:'這回合發電 17 格、需求 12 格，電池有空間且充電上限為 6 格。哪些說法正確？',items:['剩餘 5 格可以送去充電','充電之後一定增加 5 格','算入損失實際增加 4 格','用掉 12 格可以收回充電'],answer:[0,2],why:'剩餘 5 格可充電，依本遊戲的損失模型實際存進 4 格。'},
       {type:'match',text:'把天氣與最需要注意的狀況連起來。',items:['連續陰天','整晚微風','夜市節慶'],options:['用電需求可能增加','太陽能出力下降','風力出力下降'],answer:[1,2,0],why:'天氣影響供電，節慶主要增加需求。'},
-      {type:'multi',text:'小鎮需求 14 格，再生能源提供 7 格，電池可放 4 格。哪些做法合理？',items:['只放電 4 格就足夠','放電 4 格，再用備援補 3 格','備援一律調到最大','改善效率降低需求後，重新計算缺口'],answer:[1,3],why:'14－7－4＝3 格缺口；節能後需求改變，應重新計算。'},
+      {type:'multi',text:'小鎮需求 14 格，再生能源提供 7 格，電池可放 4 格。哪些做法合理？',items:['只放電池四格即可滿足需求','放電四格再用備援補上三格','不管需求一律使用最大備援','改善效率之後重新計算缺口'],answer:[1,3],why:'14－7－4＝3 格缺口；節能後需求改變，應重新計算。'},
       {type:'order',text:'想在林邊建風機，請排好負責任的選址流程。',items:['比較風況、費用與生態影響','調查居民與動物活動位置','選擇位置並確認施工'],answer:[1,0,2],why:'先調查，再比較取捨，最後確認施工。'},
       {type:'match',text:'把觀察結果與最直接的原因配對。',items:['電池選充電卻沒增加存量','夜間太陽能沒有出力','換節能燈後需求降低'],options:['沒有日照','設備使用電力更有效率','發電剛好用完，沒有剩餘'],answer:[2,0,1],why:'電池不能憑空生電；日照決定太陽能出力；節能改善效率。'},
-      {type:'multi',text:'預算有限，想兼顧穩定供電與環境，哪些想法合理？',items:['每回合都用最大天然氣備援','比較風機選址對生態的影響','先看節能能減少多少需求','只看白天發電量，不管夜晚'],answer:[1,2],why:'先降低需求、比較選址，並根據整晚缺口使用備援。'},
+      {type:'multi',text:'預算有限，想兼顧穩定供電與環境，哪些想法合理？',items:['每個時段都用最大天然氣電','比較風機選址對生態的影響','先看節能改善能減少的需求','只看白天發電不必考慮夜晚'],answer:[1,2],why:'先降低需求、比較選址，並根據整晚缺口使用備援。'},
       {type:'order',text:'送電後診所仍缺電。請排好下一次嘗試的處理順序。',items:['在相同天氣下重新送電比較','查看紀錄，找出缺電時段與格數','調整儲能、節能或備援配置'],answer:[1,2,0],why:'先找證據，再改配置，最後用相同條件比較結果。'}
     ];
     if(index===0){state.reflection.quizAnswers=[];state.reflection.quizScore=null;state.reflection.quizVersion=2;save();}
@@ -491,10 +504,10 @@
     const q=qs[index],kind={multi:'複選題',match:'配對題',order:'排序題'}[q.type];
     let controls='';
     if(q.type==='multi')controls=q.items.map((x,i)=>'<label class="quiz-row"><input type="checkbox" name="energyChoice" value="'+i+'"> '+esc(x)+'</label>').join('');
-    if(q.type==='match')controls=q.items.map((x,i)=>'<label class="quiz-row">'+esc(x)+' → <select class="quiz-match" aria-label="'+esc(x)+'"><option value="">請選擇作用</option>'+q.options.map((o,j)=>'<option value="'+j+'">'+esc(o)+'</option>').join('')+'</select></label>').join('');
-    if(q.type==='order')controls='<p>按 ↑ ↓ 移動卡片，最先做的放最上面。</p><div id="quizOrder">'+q.items.map((x,i)=>'<div class="quiz-row" data-item="'+i+'"><span>'+esc(x)+'</span>'+button('↑','quiz-move','secondary',i+':-1','aria-label="向上移動"')+button('↓','quiz-move','secondary',i+':1','aria-label="向下移動"')+'</div>').join('')+'</div>';
+    if(q.type==='match')controls='<p>點左邊一張卡，再點右邊一張卡就能連線。重新配對會取代原來的線。</p><div class="match-board"><svg class="match-lines" aria-hidden="true"></svg><div class="match-column">'+q.items.map((x,i)=>button(esc(x),'quiz-link','secondary match-card','left:'+i,'aria-pressed="false"')).join('')+'</div><div class="match-column">'+q.options.map((x,i)=>button(esc(x),'quiz-link','secondary match-card','right:'+i,'aria-pressed="false"')).join('')+'</div></div><p id="matchStatus" aria-live="polite">已連線 0 / 3 組</p>';
+    if(q.type==='order')controls='<p>拖曳卡片排出順序，最先做的放最上面。也可使用 ↑ ↓ 按鈕。</p><div id="quizOrder">'+q.items.map((x,i)=>'<div class="quiz-row drag-card" data-item="'+i+'" tabindex="0" aria-label="可拖曳排序：'+esc(x)+'"><span><b class="order-rank">'+(i+1)+'</b> ⠿ '+esc(x)+'</span>'+button('↑','quiz-move','secondary',i+':-1','aria-label="向上移動"')+button('↓','quiz-move','secondary',i+':1','aria-label="向下移動"')+'</div>').join('')+'</div><p id="orderStatus" aria-live="polite">拖曳卡片，排好後按確認作答。</p>';
     openModal({title:'能源挑戰 '+(index+1)+' / 10｜'+kind,closable:false,body:'<p class="lead">'+esc(q.text)+'</p><p>每題 1 分，送出後會說明原因。</p>'+controls,buttons:[{label:'確認作答 →',gate:true,validate:()=>{
-      const values=q.type==='multi'?[...document.querySelectorAll('[name="energyChoice"]:checked')].map(e=>+e.value):q.type==='match'?[...document.querySelectorAll('.quiz-match')].map(e=>e.value===''?null:+e.value):[...document.querySelectorAll('#quizOrder [data-item]')].map(e=>+e.dataset.item);
+      const values=q.type==='multi'?[...document.querySelectorAll('[name="energyChoice"]:checked')].map(e=>+e.value):q.type==='match'?quizLinks.slice():[...document.querySelectorAll('#quizOrder [data-item]')].map(e=>+e.dataset.item);
       if(!values.length||values.includes(null)){toast('請先完成這一題的選擇');return false;}
       if(q.type==='match'&&new Set(values).size!==values.length){toast('每個作用只能配對一次');return false;}
       quizSubmitted=values;return true;
@@ -504,8 +517,55 @@
       state.reflection.quizAnswers.push({index,values,correct});save();beep(correct?'success':'retry');
       openModal({title:correct?'判斷成功！':'一起看看線索',closable:false,body:'<p class="lead">'+esc(q.why)+'</p><p>本題 '+(correct?'1':'0')+' 分。</p>',buttons:[{label:index===9?'查看總分 →':'下一題 →',gate:true,fn:()=>energyQuiz(index+1,score+(correct?1:0))}]});
     }}]});
+    quizLinks=[null,null,null];quizLinkSelected=null;
+    if(q.type==='match')requestAnimationFrame(drawQuizLines);
   }
   let quizSubmitted;
+  let quizLinks=[null,null,null],quizLinkSelected=null,quizDrag=null;
+  function drawQuizLines(){
+    const board=document.querySelector('.match-board'),svg=document.querySelector('.match-lines');if(!board||!svg)return;
+    const box=board.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);svg.replaceChildren();
+    quizLinks.forEach((right,left)=>{
+      if(right===null)return;
+      const a=board.querySelector('[data-id="left:'+left+'"]').getBoundingClientRect(),b=board.querySelector('[data-id="right:'+right+'"]').getBoundingClientRect();
+      const x=a.right-box.left,y=a.top+a.height/2-box.top,xx=b.left-box.left,yy=b.top+b.height/2-box.top;
+      const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+      line.setAttribute('d','M '+x+' '+y+' C '+(x+35)+' '+y+' '+(xx-35)+' '+yy+' '+xx+' '+yy);
+      line.setAttribute('stroke',['#26786c','#9a5ab0','#b66c28'][left]);line.setAttribute('stroke-width','4');line.setAttribute('fill','none');svg.append(line);
+    });
+    board.querySelectorAll('.match-card').forEach(card=>{
+      const [side,num]=card.dataset.id.split(':'),n=+num;
+      const paired=side==='left'?quizLinks[n]!==null:quizLinks.includes(n);
+      card.classList.toggle('paired',paired);card.classList.toggle('chosen',quizLinkSelected===card.dataset.id);
+      card.setAttribute('aria-pressed',String(quizLinkSelected===card.dataset.id));
+    });
+    document.querySelector('#matchStatus').textContent='已連線 '+quizLinks.filter(x=>x!==null).length+' / 3 組';
+  }
+  function updateOrderRanks(){
+    document.querySelectorAll('#quizOrder .order-rank').forEach((el,i)=>el.textContent=i+1);
+    if(document.querySelector('#orderStatus'))document.querySelector('#orderStatus').textContent='順序已更新，可以繼續拖曳或確認作答。';
+  }
+  document.addEventListener('pointerdown',e=>{
+    const row=e.target.closest('#quizOrder .drag-card');if(!row||e.target.closest('button')||e.button!==0)return;
+    quizDrag={row,pointer:e.pointerId,x:e.clientX,y:e.clientY,active:false};
+    row.setPointerCapture(e.pointerId);
+  });
+  document.addEventListener('pointermove',e=>{
+    if(!quizDrag||quizDrag.pointer!==e.pointerId)return;
+    const d=quizDrag;
+    if(!d.active&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;
+    if(!d.active){d.active=true;d.row.classList.add('dragging');d.ghost=d.row.cloneNode(true);d.ghost.removeAttribute('id');d.ghost.className='drag-ghost';d.ghost.style.width=d.row.offsetWidth+'px';document.body.append(d.ghost);}
+    e.preventDefault();d.ghost.style.left=(e.clientX-30)+'px';d.ghost.style.top=(e.clientY-24)+'px';
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#quizOrder .drag-card');
+    if(target&&target!==d.row){const rows=[...target.parentNode.children];if(rows.indexOf(d.row)<rows.indexOf(target))target.after(d.row);else target.before(d.row);updateOrderRanks();}
+  },{passive:false});
+  function endQuizDrag(e){
+    if(!quizDrag||quizDrag.pointer!==e.pointerId)return;
+    const d=quizDrag;d.ghost?.remove();d.row.classList.remove('dragging');
+    if(d.row.hasPointerCapture(e.pointerId))d.row.releasePointerCapture(e.pointerId);
+    quizDrag=null;updateOrderRanks();
+  }
+  document.addEventListener('pointerup',endQuizDrag);document.addEventListener('pointercancel',endQuizDrag);
   function enterName(){
     if(state.reflection.quizVersion!==2||state.reflection.quizAnswers?.length!==10)return energyQuiz(0,0);
     openModal({title:'證書上要寫誰的名字？',closable:false,body:'<label for="awardName">姓名</label><input id="awardName" maxlength="40" value="'+esc(state.reflection.name||'')+'" autocomplete="off">',buttons:[{label:'回去修改心得',fn:showSummary},{label:'領取過關證書',validate:()=>{const name=$('#awardName').value.trim();if(!name){toast('請先輸入姓名');$('#awardName').focus();return false;}state.reflection.name=name;state.done[5]=true;save();return true;},fn:certificate}]});
@@ -617,8 +677,16 @@
       const [item,direction]=id.split(':').map(Number),row=document.querySelector('#quizOrder [data-item="'+item+'"]');
       if(!row)return;
       const neighbor=direction<0?row.previousElementSibling:row.nextElementSibling;
-      if(neighbor){if(direction<0)neighbor.before(row);else neighbor.after(row);}
+      if(neighbor){if(direction<0)neighbor.before(row);else neighbor.after(row);updateOrderRanks();}
       return;
+    }
+    if(action==='quiz-link'){
+      if(!quizLinkSelected||quizLinkSelected.split(':')[0]===id.split(':')[0])quizLinkSelected=quizLinkSelected===id?null:id;
+      else{
+        const left=+(id.startsWith('left:')?id:quizLinkSelected).split(':')[1],right=+(id.startsWith('right:')?id:quizLinkSelected).split(':')[1];
+        quizLinks=quizLinks.map((x,i)=>i===left?right:x===right?null:x);quizLinkSelected=null;beep('select');
+      }
+      drawQuizLines();return;
     }
     if(currentModal)return;
     switch(action){

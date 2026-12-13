@@ -82,14 +82,41 @@ const errors=[];
     const [type,values]=quizPlan[qi];
     if(qi===0){await next();assert.ok((await page.locator('#modalTitle').textContent()).includes('1 / 10'),'empty answer blocked');}
     if(type==='multi')for(const v of values)await page.locator('[name="energyChoice"][value="'+v+'"]').check();
-    if(type==='match')for(let j=0;j<3;j++)await page.locator('.quiz-match').nth(j).selectOption(String(values[j]));
+    if(type==='match'){
+      for(let j=0;j<3;j++){await act('quiz-link','left:'+j);await act('quiz-link','right:'+values[j]);}
+      assert.equal(await page.locator('.match-lines path').count(),3);
+      if(qi===1)await page.screenshot({path:path.join(shots,'06_點選連線.png'),fullPage:true});
+    }
     if(type==='order')for(let j=0;j<3;j++){
-      while((await page.locator('#quizOrder [data-item]').evaluateAll(es=>es.map(e=>+e.dataset.item))).indexOf(values[j])>j)await act('quiz-move',values[j]+':-1');
+      const order=await page.locator('#quizOrder [data-item]').evaluateAll(es=>es.map(e=>+e.dataset.item));
+      if(order.indexOf(values[j])>j){
+        const from=await page.locator('#quizOrder [data-item="'+values[j]+'"]').boundingBox(),to=await page.locator('#quizOrder [data-item]').nth(j).boundingBox();
+        if(qi===6){
+          const touch=await context.newCDPSession(page);
+          await touch.send('Emulation.setTouchEmulationEnabled',{enabled:true});
+          await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:from.x+60,y:from.y+from.height/2}]});
+          for(let step=1;step<=12;step++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:to.x+60,y:from.y+from.height/2+(to.y+to.height/2-from.y-from.height/2)*step/12}]});
+          await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+          await touch.send('Emulation.setTouchEmulationEnabled',{enabled:false});await touch.detach();
+        }else{
+          await page.mouse.move(from.x+60,from.y+from.height/2);await page.mouse.down();await page.mouse.move(to.x+60,to.y+to.height/2,{steps:12});await page.mouse.up();
+        }
+      }
     }
     await next();await next();
   }
   assert.equal((await state()).reflection.quizScore,9);
-  await next();assert.ok(await page.locator('#awardName').isVisible());await page.locator('#awardName').fill('小晴');await next();assert.ok((await page.locator('.award').textContent()).includes('小晴'));assert.ok((await page.locator('.award-honor').textContent()).includes('9 / 10'));assert.ok((await page.locator('.modal-body').textContent()).includes('請截圖繳交'));await next(1);await act('challenge','cloudy');assert.equal((await state()).board.mode,'cloudy');assert.equal((await state()).board.budget,210);
+  await next();assert.ok(await page.locator('#awardName').isVisible());await page.locator('#awardName').fill('小晴');await next();assert.ok((await page.locator('.award').textContent()).includes('小晴'));assert.ok((await page.locator('.award-honor').textContent()).includes('9 / 10'));assert.ok((await page.locator('.modal-body').textContent()).includes('請截圖繳交'));
+  for(const viewport of [{width:1440,height:900},{width:1024,height:768},{width:768,height:1024},{width:390,height:844}]){
+    await page.setViewportSize(viewport);await page.waitForTimeout(100);
+    const rect=await page.locator('.award').boundingBox();assert.ok(rect.x>=0&&rect.y>=0&&rect.y+rect.height<=viewport.height,'whole certificate fits viewport');
+    await page.screenshot({path:path.join(shots,'07_證書_'+viewport.width+'.png'),fullPage:false});
+  }
+  await page.locator('.award .words').evaluate(el=>el.textContent='能源搭配儲電節能'.repeat(50));
+  await page.setViewportSize({width:1024,height:768});await page.waitForTimeout(100);
+  const longAward=await page.locator('.award').boundingBox();assert.ok(longAward.y+longAward.height<=768,'400-character reflection still fits');
+  await page.screenshot({path:path.join(shots,'08_長心得完整證書.png'),fullPage:false});
+  await page.setViewportSize({width:1440,height:1000});await next(1);await act('challenge','cloudy');assert.equal((await state()).board.mode,'cloudy');assert.equal((await state()).board.budget,210);
   for(const viewport of [{width:1024,height:768},{width:768,height:1024},{width:390,height:844}]){
     const ctx=await browser.newContext({viewport,reducedMotion:'reduce',hasTouch:true,isMobile:true});
     await ctx.addInitScript(s=>{localStorage.setItem('energy-town-rescue-v1',JSON.stringify(s));},viewState);
