@@ -2,6 +2,15 @@
 (() => {
   'use strict';
   const E = window.EnergyEngine, C = window.EnergyContent;
+  let optionOrders=new Map();
+  function shuffledOptions(key,items){
+    if(!optionOrders.has(key)){
+      const order=items.map((_,i)=>i);
+      for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+      optionOrders.set(key,order);
+    }
+    return optionOrders.get(key).map(i=>({label:items[i],id:i}));
+  }
   const KEY = 'energy-town-rescue-v1', READ_MS = 2000;
   const $ = s => document.querySelector(s);
   const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -104,9 +113,11 @@
     save(); render();
   }
   function startNew() {
+    optionOrders=new Map();
     state = fresh(); state.started = true; beep("hello"); showingTitle = false; save(); render(); openStory();
   }
   function continueGame() {
+    optionOrders=new Map();
     showingTitle = false; selected = null; panel = state.finalPhase === 'running' ? 'dispatch' : 'build'; render();
     if (state.screen === 'story') openStory();
     else if (state.pendingReview) showRoundResult();
@@ -198,7 +209,7 @@
   function questionHTML(id) {
     const q = C.questions[id];
     return (state.chapter === 1 ? labHTML('sun') : state.chapter === 3 ? labHTML('wind') : '') +
-      '<div class="question-choices">' + q.choices.map((label, i) => '<button class="choice" data-action="answer" data-id="' + i + '">' + esc(label) + '</button>').join('') + '</div>' +
+      '<div class="question-choices">' + shuffledOptions('lesson:'+guide().question,q.choices).map(({label,id}) => '<button class="choice" data-action="answer" data-id="' + id + '">' + esc(label) + '</button>').join('') + '</div>' +
       (feedback ? '<div class="feedback" role="status">' + esc(feedback) + '</div>' : '');
   }
   function flowHTML(p = currentPreview()) {
@@ -364,7 +375,7 @@
     if(state.board.upgrades.includes(id))return toast('這裡已完成節能改善。');
     openModal({title:info.title,eyebrow:'節電不等於犧牲必要服務',
       body:'<p>'+info.before+'。'+info.saving+' 改善需要 10 點預算。</p><div class="question-choices" style="margin-top:18px">'+
-        '<button class="choice" data-action="audit-choice" data-id="'+id+':good">'+esc(info.good)+'</button><button class="choice" data-action="audit-choice" data-id="'+id+':bad">'+esc(info.bad)+'</button></div><div id="auditFeedback" role="status"></div>',
+        shuffledOptions('audit:'+id,[info.good,info.bad]).map(x=>'<button class="choice" data-action="audit-choice" data-id="'+id+':'+(x.id===0?'good':'bad')+'">'+esc(x.label)+'</button>').join('')+'</div><div id="auditFeedback" role="status"></div>',
       buttons:[{label:'先回到地圖',gate:false}]});
   }
   function chooseAudit(value) {
@@ -489,25 +500,25 @@
   function energyQuiz(index,score){
     const qs=[
       {type:'multi',text:'預報今晚無風、沒有陽光。哪些準備能幫助晚上供電？',items:['等到晚上增加太陽能板','白天先把剩餘電量存好','保留預算使用天然氣電','認定風機夜裡照常滿載'],answer:[1,2],why:'沒有日照、風況弱時，要靠事先儲能與適量備援。'},
-      {type:'match',text:'把設備和主要作用配對，每個作用只能用一次。',items:['太陽能板','儲能電池','節能燈具'],options:['把電留到之後使用','減少照明用電','將日照轉成電'],answer:[2,0,1],why:'太陽能發電、電池儲電、節能燈減少需求，三者作用不同。'},
-      {type:'order',text:'明天傍晚有節慶。請依規劃先後排好步驟。',items:['依計畫送電並觀察結果','比較各時段預報與需求','安排白天充電及晚間備援'],answer:[1,2,0],why:'先看預報，再安排能源，最後送電並檢查結果。'},
+      {type:'match',text:'把設備和主要作用配對，每個作用只能用一次。',items:['太陽能板','儲能電池','節能燈具'],options:['留存電力供日後使用','改善效率減少照明電','利用陽光轉換成電力'],answer:[2,0,1],why:'太陽能發電、電池儲電、節能燈減少需求，三者作用不同。'},
+      {type:'order',text:'明天傍晚有節慶。請依規劃先後排好步驟。',items:['依照計畫送電並觀察結果','比較每個時段預報與需求','安排白天充電與晚間備援'],answer:[1,2,0],why:'先看預報，再安排能源，最後送電並檢查結果。'},
       {type:'multi',text:'這回合發電 17 格、需求 12 格，電池有空間且充電上限為 6 格。哪些說法正確？',items:['剩餘 5 格可以送去充電','充電之後一定增加 5 格','算入損失實際增加 4 格','用掉 12 格可以收回充電'],answer:[0,2],why:'剩餘 5 格可充電，依本遊戲的損失模型實際存進 4 格。'},
-      {type:'match',text:'把天氣與最需要注意的狀況連起來。',items:['連續陰天','整晚微風','夜市節慶'],options:['用電需求可能增加','太陽能出力下降','風力出力下降'],answer:[1,2,0],why:'天氣影響供電，節慶主要增加需求。'},
+      {type:'match',text:'把天氣與最需要注意的狀況連起來。',items:['連續陰天','整晚微風','夜市節慶'],options:['活動熱鬧增加用電量','日照減少太陽能下降','風速變弱風力電下降'],answer:[1,2,0],why:'天氣影響供電，節慶主要增加需求。'},
       {type:'multi',text:'小鎮需求 14 格，再生能源提供 7 格，電池可放 4 格。哪些做法合理？',items:['只放電池四格即可滿足需求','放電四格再用備援補上三格','不管需求一律使用最大備援','改善效率之後重新計算缺口'],answer:[1,3],why:'14－7－4＝3 格缺口；節能後需求改變，應重新計算。'},
-      {type:'order',text:'想在林邊建風機，請排好負責任的選址流程。',items:['比較風況、費用與生態影響','調查居民與動物活動位置','選擇位置並確認施工'],answer:[1,0,2],why:'先調查，再比較取捨，最後確認施工。'},
-      {type:'match',text:'把觀察結果與最直接的原因配對。',items:['電池選充電卻沒增加存量','夜間太陽能沒有出力','換節能燈後需求降低'],options:['沒有日照','設備使用電力更有效率','發電剛好用完，沒有剩餘'],answer:[2,0,1],why:'電池不能憑空生電；日照決定太陽能出力；節能改善效率。'},
+      {type:'order',text:'想在林邊建風機，請排好負責任的選址流程。',items:['比較風況費用與生態影響','調查居民動物與土地狀況','選擇合適位置再確認施工'],answer:[1,0,2],why:'先調查，再比較取捨，最後確認施工。'},
+      {type:'match',text:'把觀察結果與最直接的原因配對。',items:['電池充電後存量未增','夜間太陽能出力為零','換節能燈後需求降低'],options:['缺乏日照無法供電','設備效率提高省電','供需剛好沒有餘電'],answer:[2,0,1],why:'電池不能憑空生電；日照決定太陽能出力；節能改善效率。'},
       {type:'multi',text:'預算有限，想兼顧穩定供電與環境，哪些想法合理？',items:['每個時段都用最大天然氣電','比較風機選址對生態的影響','先看節能改善能減少的需求','只看白天發電不必考慮夜晚'],answer:[1,2],why:'先降低需求、比較選址，並根據整晚缺口使用備援。'},
-      {type:'order',text:'送電後診所仍缺電。請排好下一次嘗試的處理順序。',items:['在相同天氣下重新送電比較','查看紀錄，找出缺電時段與格數','調整儲能、節能或備援配置'],answer:[1,2,0],why:'先找證據，再改配置，最後用相同條件比較結果。'}
+      {type:'order',text:'送電後診所仍缺電。請排好下一次嘗試的處理順序。',items:['依照相同天氣重送電比較','查看紀錄找缺電時間數量','調整儲能節能和備援配置'],answer:[1,2,0],why:'先找證據，再改配置，最後用相同條件比較結果。'}
     ];
-    if(index===0){state.reflection.quizAnswers=[];state.reflection.quizScore=null;state.reflection.quizVersion=2;save();}
+    if(index===0){for(const key of optionOrders.keys())if(key.startsWith('quiz:'))optionOrders.delete(key);state.reflection.quizAnswers=[];state.reflection.quizScore=null;state.reflection.quizVersion=2;save();}
     if(index>=qs.length){state.reflection.quizScore=score;save();openModal({title:'十題能源挑戰完成！',closable:false,body:'<p class="lead">能源榮譽分數：'+score+' / 10。每題完整答對得 1 分，證書記錄本次成績。</p>',buttons:[{label:'填寫姓名並領證書 →',gate:true,fn:enterName}]});return;}
     const q=qs[index],kind={multi:'複選題',match:'配對題',order:'排序題'}[q.type];
     let controls='';
-    if(q.type==='multi')controls=q.items.map((x,i)=>'<label class="quiz-row"><input type="checkbox" name="energyChoice" value="'+i+'"> '+esc(x)+'</label>').join('');
-    if(q.type==='match')controls='<p>點左邊一張卡，再點右邊一張卡就能連線。重新配對會取代原來的線。</p><div class="match-board"><svg class="match-lines" aria-hidden="true"></svg><div class="match-column">'+q.items.map((x,i)=>button(esc(x),'quiz-link','secondary match-card','left:'+i,'aria-pressed="false"')).join('')+'</div><div class="match-column">'+q.options.map((x,i)=>button(esc(x),'quiz-link','secondary match-card','right:'+i,'aria-pressed="false"')).join('')+'</div></div><p id="matchStatus" aria-live="polite">已連線 0 / 3 組</p>';
-    if(q.type==='order')controls='<p>拖曳卡片排出順序，最先做的放最上面。也可使用 ↑ ↓ 按鈕。</p><div id="quizOrder">'+q.items.map((x,i)=>'<div class="quiz-row drag-card" data-item="'+i+'" tabindex="0" aria-label="可拖曳排序：'+esc(x)+'"><span><b class="order-rank">'+(i+1)+'</b> ⠿ '+esc(x)+'</span>'+button('↑','quiz-move','secondary',i+':-1','aria-label="向上移動"')+button('↓','quiz-move','secondary',i+':1','aria-label="向下移動"')+'</div>').join('')+'</div><p id="orderStatus" aria-live="polite">拖曳卡片，排好後按確認作答。</p>';
+    if(q.type==='multi')controls=shuffledOptions('quiz:'+index,q.items).map(({label,id})=>'<label class="quiz-row"><input type="checkbox" name="energyChoice" value="'+id+'"> '+esc(label)+'</label>').join('');
+    if(q.type==='match')controls='<p>點左邊一張卡，再點右邊一張卡就能連線。重新配對會取代原來的線。</p><div class="match-board"><svg class="match-lines" aria-hidden="true"></svg><div class="match-column">'+shuffledOptions('quiz:'+index+':left',q.items).map(({label:x,id:i})=>button(esc(x),'quiz-link','secondary match-card','left:'+i,'aria-pressed="false"')).join('')+'</div><div class="match-column">'+shuffledOptions('quiz:'+index+':right',q.options).map(({label:x,id:i})=>button(esc(x),'quiz-link','secondary match-card','right:'+i,'aria-pressed="false"')).join('')+'</div></div><p id="matchStatus" aria-live="polite">已連線 0 / 3 組</p>';
+    if(q.type==='order')controls='<p>拖曳卡片排出順序，最先做的放最上面。也可使用 ↑ ↓ 按鈕。</p><div id="quizOrder">'+shuffledOptions('quiz:'+index+':order',q.items).map(({label:x,id:i},position)=>'<div class="quiz-row drag-card" data-item="'+i+'" tabindex="0" aria-label="可拖曳排序：'+esc(x)+'"><span><b class="order-rank">'+(position+1)+'</b> ⠿ '+esc(x)+'</span>'+button('↑','quiz-move','secondary',i+':-1','aria-label="向上移動"')+button('↓','quiz-move','secondary',i+':1','aria-label="向下移動"')+'</div>').join('')+'</div><p id="orderStatus" aria-live="polite">拖曳卡片，排好後按確認作答。</p>';
     openModal({title:'能源挑戰 '+(index+1)+' / 10｜'+kind,closable:false,body:'<p class="lead">'+esc(q.text)+'</p><p>每題 1 分，送出後會說明原因。</p>'+controls,buttons:[{label:'確認作答 →',gate:true,validate:()=>{
-      const values=q.type==='multi'?[...document.querySelectorAll('[name="energyChoice"]:checked')].map(e=>+e.value):q.type==='match'?quizLinks.slice():[...document.querySelectorAll('#quizOrder [data-item]')].map(e=>+e.dataset.item);
+      const values=q.type==='multi'?[...document.querySelectorAll('[name="energyChoice"]:checked')].map(e=>+e.value).sort((a,b)=>a-b):q.type==='match'?quizLinks.slice():[...document.querySelectorAll('#quizOrder [data-item]')].map(e=>+e.dataset.item);
       if(!values.length||values.includes(null)){toast('請先完成這一題的選擇');return false;}
       if(q.type==='match'&&new Set(values).size!==values.length){toast('每個作用只能配對一次');return false;}
       quizSubmitted=values;return true;

@@ -136,6 +136,18 @@ const errors=[];
     const fonts=await p.locator('.task-copy,.btn.primary,.choice').evaluateAll(els=>els.filter(x=>x.offsetParent!==null).map(x=>parseFloat(getComputedStyle(x).fontSize)));assert.ok(fonts.every(n=>n>=18));
     await p.screenshot({path:path.join(shots,'05_'+viewport.width+'x'+viewport.height+'.png'),fullPage:true});await ctx.close();
   }
+  const randomContext=await browser.newContext({viewport:{width:1024,height:768}});
+  const questionState={...viewState,chapter:0,step:3,screen:'play',pendingReview:false,rewardPending:false};
+  await randomContext.addInitScript(s=>localStorage.setItem('energy-town-rescue-v1',JSON.stringify(s)),questionState);
+  const randomPage=await randomContext.newPage(),orders=new Set();
+  for(let visit=0;visit<8;visit++){
+    await randomPage.goto(url);await randomPage.locator('[data-action="continue"]').click();
+    const options=await randomPage.locator('[data-action="answer"]').evaluateAll(es=>es.map(e=>({id:e.dataset.id,text:e.textContent})));
+    assert.equal(options.length,3);assert.equal(new Set(options.map(x=>x.text.length)).size,1);
+    assert.equal(options.find(x=>x.id==='0').text,'先保障診所必要設備用電');
+    orders.add(options.map(x=>x.id).join(','));
+  }
+  assert.ok(orders.size>1,'re-entering game changes option order');await randomContext.close();
   assert.deepEqual(errors,[]);await context.close();
   console.log(JSON.stringify({status:'pass',checks:['two-second guard at 0, 1999 and 2000 ms','all six chapters','wrong-answer guidance','required tutorial actions','save and resume during round review','construction undo','six-round winning plan','escaped downloadable report','challenge unlock','1024x768, 768x1024, 390x844','large primary fonts','no broken images or horizontal overflow','no browser errors'],screenshots:shots},null,2));
  }catch(error){console.error('Browser errors:',errors);throw error;}finally{await browser.close();}
