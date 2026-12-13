@@ -75,6 +75,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent } .skip-link{posi
 @media(max-width:570px){.mobile-task-guide{padding:15px 17px}.mobile-task-guide h2{font-size:25px}.map-pin{font-size:15px}.chapter-btn{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{body{background:white}.overlay{position:static;background:none;padding:0;display:block}.modal{max-height:none;overflow:visible;box-shadow:none;width:100%!important}.shell,.cover,.modal-footer,.modal-close,.read-feedback,.toast{display:none!important}.modal-body{font-size:16px}.records-table{font-size:14px}.modal-header{padding-top:0}.reflection textarea{min-height:120px}}
+.quiz-row{display:flex;align-items:center;gap:12px;padding:14px;margin:10px 0;background:#f1f4e7;border:2px solid #d5dfca;border-radius:14px;font-size:21px}.quiz-row span{flex:1}.quiz-row input{width:24px;height:24px;accent-color:#245f54}.quiz-row select{font:inherit;max-width:100%;padding:10px;border-radius:9px}.quiz-row:has(input:checked){border-color:#245f54}.quiz-row .btn{min-width:48px}@media(max-width:600px){.quiz-row{flex-wrap:wrap}.quiz-row span{flex-basis:100%}}
 .back-to-map{display:none}
 @media(max-width:900px){.back-to-map{display:flex}}
 @media(min-width:901px) and (max-height:850px){

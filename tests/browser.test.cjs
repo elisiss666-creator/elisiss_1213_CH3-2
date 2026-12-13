@@ -70,7 +70,26 @@ const errors=[];
   await page.locator('[data-bind="reflection.text"]').fill('光'.repeat(29)+' ！');await act('modal-button',0);assert.equal(await page.locator('#wordCount').textContent(),'29');await page.locator('[data-bind="reflection.text"]').fill('我發現先存電很有用，白天把太陽能多發的電留下來，就能讓診所在夜晚繼續照顧病人。<script>不能執行</script>');
   const downloadPromise=page.waitForEvent('download');await act('modal-button',0);const download=await downloadPromise;const downloadPath=await download.path();
   const report=fs.readFileSync(downloadPath,'utf8');assert.ok(report.includes('&lt;script&gt;'));assert.ok(!report.includes('<script>不能執行'));
-  await next();await next();assert.ok(await page.locator('#awardName').isVisible());await page.locator('#awardName').fill('小晴');await next();assert.ok((await page.locator('.award').textContent()).includes('小晴'));assert.ok((await page.locator('.modal-body').textContent()).includes('請截圖繳交'));await next(1);await act('challenge','cloudy');assert.equal((await state()).board.mode,'cloudy');assert.equal((await state()).board.budget,210);
+  await next();await next();
+  const quizPlan=[
+    ['multi',[1,2]],['match',[2,0,1]],['order',[1,2,0]],
+    ['multi',[0,2]],['match',[1,2,0]],['multi',[1,3]],
+    ['order',[1,0,2]],['match',[2,0,1]],['multi',[0]],['order',[1,2,0]]
+  ];
+  for(let qi=0;qi<10;qi++){
+    assert.equal(await page.locator('.award,#awardName').count(),0,'certificate locked during quiz');
+    assert.ok((await page.locator('#modalTitle').textContent()).includes((qi+1)+' / 10'));
+    const [type,values]=quizPlan[qi];
+    if(qi===0){await next();assert.ok((await page.locator('#modalTitle').textContent()).includes('1 / 10'),'empty answer blocked');}
+    if(type==='multi')for(const v of values)await page.locator('[name="energyChoice"][value="'+v+'"]').check();
+    if(type==='match')for(let j=0;j<3;j++)await page.locator('.quiz-match').nth(j).selectOption(String(values[j]));
+    if(type==='order')for(let j=0;j<3;j++){
+      while((await page.locator('#quizOrder [data-item]').evaluateAll(es=>es.map(e=>+e.dataset.item))).indexOf(values[j])>j)await act('quiz-move',values[j]+':-1');
+    }
+    await next();await next();
+  }
+  assert.equal((await state()).reflection.quizScore,9);
+  await next();assert.ok(await page.locator('#awardName').isVisible());await page.locator('#awardName').fill('小晴');await next();assert.ok((await page.locator('.award').textContent()).includes('小晴'));assert.ok((await page.locator('.award-honor').textContent()).includes('9 / 10'));assert.ok((await page.locator('.modal-body').textContent()).includes('請截圖繳交'));await next(1);await act('challenge','cloudy');assert.equal((await state()).board.mode,'cloudy');assert.equal((await state()).board.budget,210);
   for(const viewport of [{width:1024,height:768},{width:768,height:1024},{width:390,height:844}]){
     const ctx=await browser.newContext({viewport,reducedMotion:'reduce',hasTouch:true,isMobile:true});
     await ctx.addInitScript(s=>{localStorage.setItem('energy-town-rescue-v1',JSON.stringify(s));},viewState);
