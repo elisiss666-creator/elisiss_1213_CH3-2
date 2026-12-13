@@ -121,6 +121,15 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent } .skip-link{posi
 .certificate-modal .storybook-award section,.certificate-modal .storybook-award.long-reflection section{height:26%}
 .certificate-modal .storybook-award .award-honor{top:69%}
 .certificate-modal .storybook-award footer{top:78.5%}
+.certificate-modal .certificate-tip{display:none}
+.certificate-modal .storybook-award .medal-strip{position:absolute;left:3%;top:68.5%;width:94%;height:17%;background-color:#fff9ec;background-size:1200px 900px;background-position:center -545px;background-repeat:no-repeat;border-radius:18px}
+.certificate-modal .storybook-award .award-honor{top:71.8%;left:28%;width:47%!important;background:none;border:0;box-shadow:none}
+.certificate-modal .storybook-award footer{top:85%;left:18%;width:64%;background:#fff9ec}
+.certificate-modal .storybook-award .award-powered{font-size:23px}
+.certificate-modal .storybook-award .award-date{font-size:23px;margin-top:0}
+.certificate-modal .storybook-award:after{top:94%;font-size:25px}
+.certificate-modal .storybook-award footer{top:83.5%}
+.certificate-modal .storybook-award:after{top:92.5%}
 .back-to-map{display:none}
 @media(max-width:900px){.back-to-map{display:flex}}
 @media(min-width:901px) and (max-height:850px){
@@ -884,6 +893,7 @@ window.EnergyContent = {
     award.classList.add('storybook-award');
     const decoration=document.createElement('div');decoration.className='reflection-art';decoration.setAttribute('aria-hidden','true');decoration.innerHTML=image('solar')+image('battery');award.querySelector('section').append(decoration);
     award.style.backgroundImage='url("'+(window.ENERGY_ASSET_URLS?.certificate||'assets/certificate.webp')+'")';
+    const medal=document.createElement('div');medal.className='medal-strip';medal.setAttribute('aria-hidden','true');medal.style.backgroundImage=award.style.backgroundImage;award.prepend(medal);
     document.querySelector('#modalHost .overlay').style.padding='8px';
     requestAnimationFrame(fitCertificate);
   }

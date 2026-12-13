@@ -488,6 +488,7 @@
     award.classList.add('storybook-award');
     const decoration=document.createElement('div');decoration.className='reflection-art';decoration.setAttribute('aria-hidden','true');decoration.innerHTML=image('solar')+image('battery');award.querySelector('section').append(decoration);
     award.style.backgroundImage='url("'+(window.ENERGY_ASSET_URLS?.certificate||'assets/certificate.webp')+'")';
+    const medal=document.createElement('div');medal.className='medal-strip';medal.setAttribute('aria-hidden','true');medal.style.backgroundImage=award.style.backgroundImage;award.prepend(medal);
     document.querySelector('#modalHost .overlay').style.padding='8px';
     requestAnimationFrame(fitCertificate);
   }
