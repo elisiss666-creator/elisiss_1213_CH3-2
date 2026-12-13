@@ -133,6 +133,7 @@ const errors=[];
       assert.deepEqual(await p.evaluate(()=>EnergyRescue.inspect().board),before,'retry restores budget, carbon, storage and history');await p.clock.fastForward(4000);
     }
     assert.ok(await p.locator('#mainContent h2').textContent());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal viewport overflow');
+    await p.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode().catch(()=>{}))));
     const broken=await p.locator('img').evaluateAll(imgs=>imgs.filter(x=>!x.complete||x.naturalWidth===0).map(x=>x.src));assert.deepEqual(broken,[]);
     const fonts=await p.locator('.task-copy,.btn.primary,.choice').evaluateAll(els=>els.filter(x=>x.offsetParent!==null).map(x=>parseFloat(getComputedStyle(x).fontSize)));assert.ok(fonts.every(n=>n>=18));
     await p.screenshot({path:path.join(shots,'05_'+viewport.width+'x'+viewport.height+'.png'),fullPage:true});await ctx.close();

@@ -1,0 +1,271 @@
+{
+  "url": "file:///D:/%E5%AD%B8%E6%A0%A1/%E7%A4%BE%E6%9C%83%E5%82%99%E8%AA%B2/CH3/%E8%83%BD%E6%BA%90%E5%B0%8F%E9%8E%AE%E6%95%91%E6%8F%B4/index.html",
+  "lessons": [
+    {
+      "id": "priority",
+      "entries": 12,
+      "orders": 6,
+      "allChoicesScored": true
+    },
+    {
+      "id": "solar",
+      "entries": 12,
+      "orders": 6,
+      "allChoicesScored": true
+    },
+    {
+      "id": "storage",
+      "entries": 12,
+      "orders": 6,
+      "allChoicesScored": true
+    },
+    {
+      "id": "wind",
+      "entries": 12,
+      "orders": 6,
+      "allChoicesScored": true
+    },
+    {
+      "id": "saving",
+      "entries": 12,
+      "orders": 6,
+      "allChoicesScored": true
+    }
+  ],
+  "audits": [
+    {
+      "id": "school",
+      "entries": 12,
+      "bothOrders": true,
+      "bothChoicesScored": true
+    },
+    {
+      "id": "homes",
+      "entries": 12,
+      "bothOrders": true,
+      "bothChoicesScored": true
+    },
+    {
+      "id": "market",
+      "entries": 12,
+      "bothOrders": true,
+      "bothChoicesScored": true
+    }
+  ],
+  "quiz": [
+    {
+      "run": 0,
+      "score": 10,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 1,
+      "score": 0,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 2,
+      "score": 7,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 3,
+      "score": 6,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 4,
+      "score": 7,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 5,
+      "score": 7,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 6,
+      "score": 6,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 7,
+      "score": 7,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 8,
+      "score": 7,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 9,
+      "score": 6,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 10,
+      "score": 7,
+      "allTenScored": true,
+      "noAnswerHints": true
+    },
+    {
+      "run": 11,
+      "score": 7,
+      "allTenScored": true,
+      "noAnswerHints": true
+    }
+  ],
+  "certificates": [
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "characters": 33,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "characters": 33,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "characters": 33,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "characters": 33,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "characters": 33,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "characters": 33,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "characters": 400,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "characters": 400,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "characters": 400,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "characters": 400,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "characters": 400,
+      "fullyVisible": true
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "characters": 400,
+      "fullyVisible": true
+    }
+  ],
+  "errors": [],
+  "quizOrders": [
+    {
+      "question": 1,
+      "distinctOrders": 11
+    },
+    {
+      "question": 2,
+      "distinctOrders": 11
+    },
+    {
+      "question": 3,
+      "distinctOrders": 5
+    },
+    {
+      "question": 4,
+      "distinctOrders": 10
+    },
+    {
+      "question": 5,
+      "distinctOrders": 9
+    },
+    {
+      "question": 6,
+      "distinctOrders": 5
+    },
+    {
+      "question": 7,
+      "distinctOrders": 6
+    },
+    {
+      "question": 8,
+      "distinctOrders": 8
+    },
+    {
+      "question": 9,
+      "distinctOrders": 8
+    },
+    {
+      "question": 10,
+      "distinctOrders": 5
+    }
+  ],
+  "status": "pass"
+}
