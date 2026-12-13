@@ -484,6 +484,9 @@
     const body='<style>'+css+'</style><div class="certificate-frame">'+paper+'</div><p class="certificate-tip">請截圖繳交</p>';
     openModal({title:'你的過關證書',wide:true,closable:false,body,buttons:[{label:'小瓦能源快問快答',gate:true,fn:()=>energyQuiz(0,0)},{label:'挑戰另一種夜晚 →',gate:true,fn:showChallenges}]});
     document.querySelector('#modalHost .modal').classList.add('certificate-modal');
+    const award=document.querySelector('.award');
+    award.classList.add('storybook-award');
+    award.style.backgroundImage='url("'+(window.ENERGY_ASSET_URLS?.certificate||'assets/certificate.webp')+'")';
     document.querySelector('#modalHost .overlay').style.padding='8px';
     requestAnimationFrame(fitCertificate);
   }
@@ -491,6 +494,11 @@
     const paper=document.querySelector('.certificate-modal .award'),frame=document.querySelector('.certificate-frame');
     if(!paper||!frame)return;
     paper.style.width='1200px';paper.style.maxWidth='none';paper.style.transform='none';
+    const words=paper.querySelector('.words'),name=paper.querySelector('h2');
+    paper.classList.toggle('long-reflection',words.textContent.length>120);
+    words.style.fontSize='25px';name.style.fontSize='32px';
+    for(let size=25;size>8&&words.scrollHeight>words.clientHeight;size--)words.style.fontSize=(size-1)+'px';
+    for(let size=32;size>14&&name.scrollHeight>name.clientHeight;size--)name.style.fontSize=(size-1)+'px';
     const footer=document.querySelector('.certificate-modal .modal-footer'),tip=document.querySelector('.certificate-tip');
     const scale=Math.min(1,(window.innerWidth-36)/1200,(window.innerHeight-58-footer.offsetHeight-tip.offsetHeight)/paper.offsetHeight);
     frame.style.width=(1200*scale)+'px';frame.style.height=(paper.offsetHeight*scale)+'px';

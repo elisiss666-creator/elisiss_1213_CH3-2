@@ -1,7 +1,7 @@
 /* Create the fully self-contained, offline HTML deliverable. */
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const names=['town','mascot','solar','wind','battery','gas','led','star'];
+const names=['town','mascot','solar','wind','battery','gas','led','star','certificate'];
 const assets=Object.fromEntries(names.map(n=>[n,'data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets',n+'.webp')).toString('base64')]));
 const sounds=Object.fromEntries(fs.readdirSync(path.join(root,'sound')).filter(n=>n.endsWith('.mp3')).map(n=>[path.basename(n,'.mp3'),'data:audio/mpeg;base64,'+fs.readFileSync(path.join(root,'sound',n)).toString('base64')]));
 let html=fs.readFileSync(path.join(root,'index.html'),'utf8');
