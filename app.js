@@ -486,6 +486,7 @@
     document.querySelector('#modalHost .modal').classList.add('certificate-modal');
     const award=document.querySelector('.award');
     award.classList.add('storybook-award');
+    const decoration=document.createElement('div');decoration.className='reflection-art';decoration.setAttribute('aria-hidden','true');decoration.innerHTML=image('solar')+image('battery');award.querySelector('section').append(decoration);
     award.style.backgroundImage='url("'+(window.ENERGY_ASSET_URLS?.certificate||'assets/certificate.webp')+'")';
     document.querySelector('#modalHost .overlay').style.padding='8px';
     requestAnimationFrame(fitCertificate);
@@ -496,8 +497,8 @@
     paper.style.width='1200px';paper.style.maxWidth='none';paper.style.transform='none';
     const words=paper.querySelector('.words'),name=paper.querySelector('h2');
     paper.classList.toggle('long-reflection',words.textContent.length>120);
-    words.style.fontSize='25px';name.style.fontSize='32px';
-    for(let size=25;size>8&&words.scrollHeight>words.clientHeight;size--)words.style.fontSize=(size-1)+'px';
+    words.style.fontSize='32px';name.style.fontSize='32px';
+    for(let size=32;size>14&&words.scrollHeight>words.clientHeight;size--)words.style.fontSize=(size-1)+'px';
     for(let size=32;size>14&&name.scrollHeight>name.clientHeight;size--)name.style.fontSize=(size-1)+'px';
     const footer=document.querySelector('.certificate-modal .modal-footer'),tip=document.querySelector('.certificate-tip');
     const scale=Math.min(1,(window.innerWidth-36)/1200,(window.innerHeight-58-footer.offsetHeight-tip.offsetHeight)/paper.offsetHeight);
